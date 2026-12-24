@@ -1,18 +1,19 @@
 # AI Reference
 
-This file documents AI assistance used during development of the CUDA implementation, benchmarking scripts, and CUDA report section, as required by Section 10 of the assignment brief.
+This file documents AI assistance used during development of this assignment, as required by Section 10 of the assignment brief.
 
 ## AI Tool Used
 
-- **Assistant**: Pi coding agent (model: `gemini-4-neon`)
+- **Assistant:** Pi coding agent (model: `gemini-4-neon`)
 
 ## Prompts & Scope of Assistance
 
-1. **Project setup & specification alignment**:
-   - Prompt summary: Supplied the common assignment specifications (`PDC2026-PARALLEL-MINING`, SHA-256, `uint32_t` 8-char lowercase hex nonce, difficulties 16/18/20/22, group work split), `project.pdf`, and the shared GitHub repository (`az00m/PDC-Assignment`), and requested planning and implementation of the CUDA portion.
-2. **CUDA kernel & benchmark implementation**:
-   - Assisted with implementing `cuda/mining_cuda.cu` (GPU-side FIPS 180-4 SHA-256 in constant memory + register-only 16-word rolling schedule, 64-bit grid-stride loop, ascending-batch `atomicMin` with `0x100000000ULL` sentinel, independent byte-oriented CPU SHA-256 verifier, CUDA-event kernel timing + `steady_clock` end-to-end timing, positional & flag CLI compatibility with `sequential/mining_cpu` and `openmp/mining_openmp`, and single-process `--sweep` mode for P-state consistency).
-   - Assisted with `cuda/run_benchmarks.sh` and `cuda/analyze_cuda.py` to execute 320 validated GPU benchmark runs (10 repetitions across `D=16..22` and `FW-18..24` × block sizes `64, 128, 256, 512`), generate summary tables (`results/cuda_summary.md`), and render charts (`results/graphs/07_cuda_mining_block_sizes.png`, `08_cuda_fixed_throughput.png`, `09_cuda_overhead_breakdown.png`).
-3. **Verification & report drafting**:
-   - Verified GPU and CPU SHA-256 against the `nonce=42` specification test vector, `openssl dgst -sha256`, and the groupmate's Sequential/OpenMP benchmark nonces (`186992`, `658946`, `1099277`, `5493501`).
-   - Drafted the CUDA report section (`cuda/CUDA_REPORT_SECTION.md`) and updated `README.md` with compile/run instructions for all three implementations.
+1. **Specification review & CUDA architecture planning**:
+   - Prompt summary: Provided the common assignment specifications (`PDC2026-PARALLEL-MINING`, SHA-256, `uint32_t` 8-character lowercase hex nonce, difficulties 16/18/20/22, Experiment F fixed workloads), `project.pdf`, and the shared GitHub repository (`az00m/PDC-Assignment`), and asked to plan and implement the CUDA portion.
+2. **CUDA implementation & GPU benchmarking**:
+   - Assisted with writing `cuda/mining_cuda.cu` (self-contained in-kernel FIPS 180-4 SHA-256 using `__constant__` memory and a register-resident rolling 16-word message schedule, 64-bit grid-stride distribution, ascending-batch `atomicMin` with `0x100000000ULL` sentinel, independent byte-oriented CPU SHA-256 verification, CUDA-event kernel timing + host `steady_clock` end-to-end timing, and CLI compatibility with `mining_cpu` / `mining_openmp`).
+   - Assisted with `cuda/run_benchmarks.sh` to run 320 validated GPU benchmark trials across block sizes `64, 128, 256, 512`, difficulties `16–22`, and fixed workloads `FW-18` to `FW-24` with single-process boost-clock stabilization.
+3. **Unified single-machine benchmarking, graphing & final report**:
+   - Prompt summary: Agreed to re-run the unmodified Sequential CPU (`sequential/mining_cpu.cpp`) and OpenMP (`openmp/mining_openmp.cpp`) programs alongside CUDA on the same AMD Ryzen 7 4800H + NVIDIA RTX 3050 laptop for fair single-machine comparison, then finalize the combined report and submission archive.
+   - Assisted with updating `benchmark.py` and `generate_graphs.py` to produce the unified 620-row `results/benchmark.csv`, `results/benchmark_summary.csv`, and 7 Experiment A–F charts (`results/graphs/01`–`07`).
+   - Assisted with generating and visually verifying the final 8-page technical report (`report.pdf`), updating `README.md`, and packaging the final ZIP submission archive.

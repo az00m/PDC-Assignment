@@ -67,5 +67,7 @@ vcpkg_installed/
 Testing/
 .cache/
 
-# Compiled CUDA binary
+# Compiled binaries
+sequential/mining_cpu
+openmp/mining_openmp
 cuda/mining_cuda
