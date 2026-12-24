@@ -1,0 +1,22 @@
+=== NVCC Version ===
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Mon_Oct_12_19:25:48_PDT_2026
+Cuda compilation tools, release 13.5, V13.5.37
+Build cuda_13.5.r13.5/compiler.39125733_0
+
+=== Compile Flags ===
+nvcc -O3 cuda/mining_cuda.cu -o cuda/mining_cuda
+
+=== Host Compiler ===
+g++ (GCC) 16.2.1 20260810
+
+=== GPU & Kernel Occupancy Info ===
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+Compute Capability: 8.6 | SMs: 16 | Max Threads/SM: 1536 | Max Blocks/SM: 16
+Global Memory: 3.70 GiB | CUDA Driver: 13.5 | CUDA Runtime: 13.5
+Kernel sha256_mine_kernel: regs/thread=40 | localMem=0 B | sharedMem=0 B
+  CUDA-64  -> grid=4096  activeBlocks/SM=16 activeThreads/SM=1024 occupancy=66.7%
+  CUDA-128 -> grid=2048  activeBlocks/SM=12 activeThreads/SM=1536 occupancy=100.0%
+  CUDA-256 -> grid=1024  activeBlocks/SM=6  activeThreads/SM=1536 occupancy=100.0%
+  CUDA-512 -> grid=512   activeBlocks/SM=3  activeThreads/SM=1536 occupancy=100.0%
